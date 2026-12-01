@@ -10,6 +10,11 @@ import os
 
 ENTRY = "fix: production broke Monday because Friday's deploy passed every test against a database decommissioned in March"
 
+# Sealed gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters,
+# not only white space, and a single sentence in commit-message voice.
+assert 1 <= len(ENTRY) <= 200, "entry outside the sealed 1-200 char gate"
+assert ENTRY.strip() == ENTRY and ENTRY.count(".") == 0, "entry must be one sentence"
+
 
 def main():
     try:
